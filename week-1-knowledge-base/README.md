@@ -156,19 +156,3 @@ time. On the included 20-document sample, PostgreSQL may correctly choose a
 sequential scan even after the index is added. Do not report a speedup unless
 your measured plan supports it. Record the actual plan, time, and buffer
 results in the pull request; they depend on database version and data size.
-
-## Acceptance checklist
-
-- [ ] ERD shows all five tables, fields, key types, and relationships.
-- [ ] Schema runs on a fresh PostgreSQL database and satisfies 3NF.
-- [ ] Seed contains at least 5 users, 5 categories, 10 tags, and 20 documents.
-- [ ] All five analytical queries run; at least one uses `GROUP BY ... HAVING`.
-- [ ] Index choice and real before/after `EXPLAIN` results are explained.
-- [ ] Python connects using local `.env` settings and prints query results.
-- [ ] Pull request includes a clear summary, ERD, query summary, and index analysis.
-
-## Submission
-
-Open a pull request with a descriptive title and include the ERD, a summary of
-the analytical queries, your observed index comparison, and the setup command
-sequence. Be prepared to explain every table, relationship, and index.
