@@ -1,0 +1,46 @@
+erDiagram
+    USERS ||--o{ DOCUMENTS : authors
+    CATEGORIES ||--o{ DOCUMENTS : contains
+    DOCUMENTS ||--o{ DOCUMENT_TAGS : tagged_with
+    TAGS ||--o{ DOCUMENT_TAGS : applied_to
+
+    USERS {
+        integer id PK
+        varchar username UK
+        varchar email UK
+        varchar password_hash
+        timestamptz created_at
+    }
+
+    CATEGORIES {
+        integer id PK
+        varchar name UK
+        varchar slug UK
+        text description
+        timestamptz created_at
+    }
+
+    DOCUMENTS {
+        integer id PK
+        varchar title
+        varchar slug UK
+        text content
+        integer author_id FK
+        integer category_id FK
+        varchar status
+        timestamptz created_at
+        timestamptz updated_at
+        timestamptz deleted_at
+    }
+
+    TAGS {
+        integer id PK
+        varchar name UK
+        varchar slug UK
+    }
+
+    DOCUMENT_TAGS {
+        integer document_id PK, FK
+        integer tag_id PK, FK
+        timestamptz created_at
+    }
