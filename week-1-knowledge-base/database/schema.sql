@@ -45,8 +45,8 @@ CREATE TABLE documents (
     CONSTRAINT documents_title_not_blank CHECK (BTRIM(title) <> ''),
     CONSTRAINT documents_slug_not_blank CHECK (BTRIM(slug) <> ''),
     CONSTRAINT documents_content_not_blank CHECK (BTRIM(content) <> ''),
-    CONSTRAINT documents_status_valid
-        CHECK (status IN ('draft', 'published', 'archived')),
+    CONSTRAINT documents_status_valid CHECK (status IN ('draft', 'published', 'archived')),
+    
     CONSTRAINT documents_author_fk
         FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE RESTRICT,
     CONSTRAINT documents_category_fk
