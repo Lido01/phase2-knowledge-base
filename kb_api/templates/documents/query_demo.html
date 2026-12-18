@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ implementation|title }} query example</title>
+</head>
+<body>
+  <main>
+    <h1>{{ implementation|title }} query example</h1>
+    <p>
+      SQL statements used to load related document data:
+      <strong id="query-count">{{ query_count }}</strong>
+    </p>
+    <p>
+      Compare with the
+      {% if implementation == "optimized" %}
+        <a href="{% url 'documents:unoptimized' %}">unoptimized example</a>.
+      {% else %}
+        <a href="{% url 'documents:optimized' %}">optimized example</a>.
+      {% endif %}
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Category</th>
+          <th>Tags</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for document in documents %}
+          <tr>
+            <td>{{ document.title }}</td>
+            <td>{{ document.author }}</td>
+            <td>{{ document.category|default:"Uncategorized" }}</td>
+            <td>{{ document.tags|join:", "|default:"No tags" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4">No documents yet. Run `python manage.py seed_documents`.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
